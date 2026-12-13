@@ -31,7 +31,7 @@ Keep those states distinct and report both accurately.
 
 - `FXParam` uses `.normalized` and `.formatted`, not `.normalized_value` or `.formatted_value`.
 - `Project.path` may be REAPER's media directory rather than the `.RPP` filename. Prefer `EnumProjects` and retain a fallback based on project name.
-- `Project.time_signature` is inconsistent across reapy/REAPER versions. Do not assume a two-element tuple contains numerator and denominator; verify with the native ReaScript time-map API before changing this helper again.
+- `Project.time_signature` (reapy 0.10) wraps `GetProjectTimeSignature2` and returns only `(bpm, beats_per_measure)`; it never yields the denominator. The project helper therefore reads `RPR.TimeMap_GetTimeSigAtTime(proj, 0.0, 0, 0, 0)`, which returns `(proj, time, numerator, denominator, tempo)`; verified live as `4/4` at 120 BPM.
 - `Project.time_signature` has no setter in the installed binding. Set meter through a tempo/time-signature marker with the ReaScript API.
 - REAPER pointer-returning APIs may not compare cleanly with `reapy` object IDs. In particular, send-destination reporting needs binding-aware pointer normalization; a matching send count does not prove the destination-name helper worked.
 - New or changed MCP tools require an MCP server restart before they appear in the tool schema.

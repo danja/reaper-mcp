@@ -36,11 +36,15 @@ def _current_project_path(project) -> str:
 
 
 def _time_signature(project) -> tuple[int, int]:
-    """Normalize python-reapy's (tempo, numerator, denominator) tuple."""
-    value = project.time_signature
-    if len(value) >= 3:
-        return int(value[-2]), int(value[-1])
-    return int(value[0]), int(value[1])
+    """Return (numerator, denominator) at project start from REAPER's time map.
+
+    python-reapy's ``Project.time_signature`` wraps GetProjectTimeSignature2,
+    which yields only (bpm, beats-per-measure) and never the denominator, so
+    it must not be used here.
+    """
+    result = RPR.TimeMap_GetTimeSigAtTime(project.id, 0.0, 0, 0, 0)
+    # Binding returns (proj, time, numerator, denominator, tempo).
+    return int(result[2]), int(result[3])
 
 
 def register_tools(mcp):
