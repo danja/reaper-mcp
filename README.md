@@ -4,7 +4,7 @@
 > reconnecting when REAPER starts after the MCP server, correct render bounds,
 > and correct dB-to-linear master-volume handling.
 
-A Model Context Protocol (MCP) server that enables AI agents to control REAPER DAW — 58 tools covering project management, tracks, MIDI, FX, mixing, mastering, rendering, and audio analysis.
+A Model Context Protocol (MCP) server that enables AI agents to control REAPER DAW — 80 tools covering project management, tracks, MIDI, FX, mixing, mastering, rendering, audio analysis, and Downspout plugins.
 
 ## Requirements
 
@@ -69,7 +69,7 @@ reaper-mcp-server          # start the server
 reaper-mcp-server --debug  # with debug logging
 ```
 
-## Tools (58)
+## Tools (80)
 
 ### Project Management
 `create_project` `load_project` `save_project` `get_project_info` `set_tempo` `set_time_signature` `set_cursor_position` `play_project` `stop_transport`
@@ -97,6 +97,16 @@ reaper-mcp-server --debug  # with debug logging
 
 ### Analysis
 `analyze_loudness` `analyze_dynamics` `analyze_frequency_spectrum` `analyze_stereo_field` `analyze_transients` `detect_clipping`
+
+### Downspout plugins
+`find_downspout_plugins` `describe_downspout_plugin` `set_downspout_parameter` `get_downspout_parameters`
+
+These read the [Downspout](https://github.com/danja/downspout) plugin catalog (`docs/catalog.json`, described in
+its `docs/catalog.md`): each plugin's REAPER name, what it takes and makes, and every parameter's host index, range,
+units and value names. Parameters are set and read by symbol in real units (`set_downspout_parameter(0, 1, "throat", 70)`,
+or a value name such as `"Transport"` where the parameter has them); the tool skips DPF's hidden MIDI CC parameters, checks REAPER's name for the index before writing, and
+refuses read-only outputs and parameters the plugin keeps as state. The catalog is found at `$DOWNSPOUT_CATALOG`, the
+config key `downspout_catalog`, or `~/github/downspout/docs/catalog.json`.
 
 ## Configuration
 

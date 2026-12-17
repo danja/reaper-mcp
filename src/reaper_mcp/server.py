@@ -17,6 +17,7 @@ from reaper_mcp.render_tools import register_tools as _reg_render
 from reaper_mcp.mastering_tools import register_tools as _reg_mastering
 from reaper_mcp.analysis_tools import register_tools as _reg_analysis
 from reaper_mcp.midi_device_tools import register_tools as _reg_midi_device
+from reaper_mcp.downspout_tools import register_tools as _reg_downspout
 
 _reg_project(mcp)
 _reg_track(mcp)
@@ -28,3 +29,4 @@ _reg_render(mcp)
 _reg_mastering(mcp)
 _reg_analysis(mcp)
 _reg_midi_device(mcp)
+_reg_downspout(mcp)

@@ -50,6 +50,13 @@ Example: Downspout Basilico declares 30 real parameters. Its local `ParamId::mod
 
 Do not “fix” this by changing a plugin's parameter table. The large count is wrapper behavior. Use focused MCP parameter access instead.
 
+For Downspout plugins, prefer `describe_downspout_plugin`, `set_downspout_parameter` and `get_downspout_parameters`
+(`src/reaper_mcp/downspout_tools.py`). They read Downspout's generated `docs/catalog.json`, which gives every
+parameter's host index (e.g. Basilico `model` = 2082), range and value names; they check REAPER's name at that index
+before writing and take real values ("-6", "1/16", "Sine"). Parameters the catalog marks `set_via_state` ignore host
+writes and are refused. If a name check fails, the installed plugin and the catalog differ: rebuild, reinstall or
+regenerate rather than writing by raw index.
+
 ## Track duplication and automation
 
 - `duplicate_track` uses REAPER's native duplicate-track action so FX, routing, items, and envelopes are copied exactly.
