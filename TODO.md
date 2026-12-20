@@ -29,3 +29,9 @@ agent that has only the MCP connection.
   titles: `MIDI take: <take name>`, `FX: Track <n> "<name>"`, `Mixer`.
 - **List REAPER's open windows** with their titles, so a client knows what it can capture
   and what it has left open.
+- **Name the mouse modifier behaviours.** `GetMouseModifier(context, flag)` returns a behaviour
+  as a number with a suffix (`"7 m"` for a plain left drag in `MM_CTX_TRACK`, `"14 m"` with
+  Shift, `"1 m"` with Ctrl, read 2026-12-19), not its name, so a client cannot tell what a
+  drag on an empty track does without the Mouse Modifiers preferences page. A tool returning
+  each context's behaviours by name (the table REAPER shows there) would let jigdaw follow
+  Reaper's pointer gestures as it follows its keys.
