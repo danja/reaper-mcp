@@ -1,0 +1,4 @@
+
+[mcp_servers.reaper]
+command = "/home/danny/github/reaper-mcp/venv/bin/reaper-mcp-server"
+args = []
